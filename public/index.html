@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f6f1" />
+    <meta name="description" content="免费事，认真收集值得使用的免费资源和真实体验。" />
+    <title>免费事 · 免费资源收藏集</title>
+    <link rel="preconnect" href="https://www.google.com" />
+    <link rel="preconnect" href="https://i.ytimg.com" />
+    <link rel="stylesheet" href="/app.css" />
+    <link rel="stylesheet" href="/details.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="免费事首页"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>免费事<span class="brand-period">.</span></span></a>
+      <nav class="topnav" aria-label="主导航"><a class="nav-current" href="#resources">资源库</a><a href="#about">收录原则</a></nav>
+      <a class="submit-link" href="#resources">发现一件 <span aria-hidden="true">↗</span></a>
+    </header>
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-inner">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="live-dot"></span> 免费资源收藏集 <span class="eyebrow-index">NO. 001—031</span></p>
+            <h1 id="hero-title">把免费这件事，<br /><span>认真收起来。</span></h1>
+            <p class="hero-intro">每条资源，都是一件值得试试的免费东西。先看清规则，再去用，最后把体验留下来。</p>
+            <a class="hero-cta" href="#resources">逛逛资源库 <span aria-hidden="true">↓</span></a>
+          </div>
+          <button class="hero-feature" id="feature-open" type="button" aria-label="查看 Gemini 与 Colab 资源">
+            <img id="feature-image" alt="用户提供的 Gemini 会员与 ComfyUI 教程视频封面" />
+            <span class="feature-play" aria-hidden="true"><span></span></span>
+            <span class="feature-caption"><span class="feature-kicker">免费条目附加视频 · 会员权益介绍</span><strong>Gemini 订阅 ×<br />L4 显卡跑 ComfyUI</strong><span class="feature-arrow" aria-hidden="true">↗</span></span>
+          </button>
+        </div>
+        <div class="hero-foot"><span>免费不是小字备注</span><span class="hero-foot-line"></span><span>规则清晰 · 体验可评 · 邀请码公开</span></div>
+      </section>
+      <section class="catalog" id="resources" aria-labelledby="catalog-title">
+        <div class="catalog-heading"><div><p class="eyebrow dark-eyebrow">THE COLLECTION</p><h2 id="catalog-title">今日，收了 <span id="item-count">—</span> 件</h2></div><p class="catalog-note">点开一件，看规则、入口和大家的真实评分。</p></div>
+        <div class="toolbar"><label class="search-box"><span class="search-mark" aria-hidden="true"></span><input id="search" type="search" autocomplete="off" placeholder="搜索资源、模型或关键词" aria-label="搜索资源" /><kbd>⌘ K</kbd></label><div class="sort-control" role="group" aria-label="资源排序"><button type="button" class="sort-button is-selected" data-sort="recommended">精选</button><button type="button" class="sort-button" data-sort="rating">评分</button></div></div>
+        <div class="filter-row" id="filters" role="group" aria-label="按类型筛选"></div>
+        <div class="result-line"><span id="result-count">正在整理目录…</span><span>数据以官网当前规则为准</span></div>
+        <div class="resource-grid" id="resource-grid" aria-live="polite"></div>
+        <div class="empty-state" id="empty-state" hidden>没有找到匹配的资源。换个关键词试试。</div>
+        <div class="load-more-wrap"><button class="load-more" id="load-more" type="button">再看一些 <span aria-hidden="true">↓</span></button></div>
+      </section>
+      <section class="principles" id="about" aria-labelledby="principles-title"><div class="principles-heading"><p class="eyebrow dark-eyebrow">HOW WE COLLECT</p><h2 id="principles-title">先把「免费」说清楚。</h2></div><div class="principle-list"><article><span class="principle-no">01</span><div><h3>写明免费条件</h3><p>注册额度、签到要求、邀请奖励分开记录，使用前能看懂拿到额度的方式。</p></div></article><article><span class="principle-no">02</span><div><h3>不保留旧推广码</h3><p>邀请配置独立放在 JSON。当前没有新的邀请码，入口会直达资源官网。</p></div></article><article><span class="principle-no">03</span><div><h3>用过再来打分</h3><p>在资源详情页写下体验和星级评分。评论会保存在本项目的数据文件里。</p></div></article></div></section>
+    </main>
+    <footer class="footer"><a class="brand footer-brand" href="#top"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>免费事<span class="brand-period">.</span></span></a><p>把值得的免费资源，收好再分享。</p><span class="footer-version">FREE THING / 2026</span></footer>
+    <dialog class="detail-dialog" id="detail-dialog" aria-labelledby="detail-title"><button class="dialog-close" id="dialog-close" type="button" aria-label="关闭详情" title="关闭">×</button><div id="detail-content"></div></dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

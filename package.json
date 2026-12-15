@@ -1,0 +1,11 @@
+{
+  "name": "free-thing",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "prepare:data": "node scripts/import-resources.mjs",
+    "dev": "node server.mjs",
+    "start": "node server.mjs"
+  }
+}
