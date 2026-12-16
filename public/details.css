@@ -37,6 +37,7 @@
 .video-preview-play { position: absolute; z-index: 1; inset: 0; margin: auto; width: 52px; height: 52px; display: grid; place-items: center; border: 1px solid #ffffffc9; border-radius: 50%; background: #f6ffed3b; backdrop-filter: blur(7px); }
 .video-preview-play i { margin-left: 4px; border-left: 12px solid white; border-top: 7px solid transparent; border-bottom: 7px solid transparent; }
 .video-preview-label { position: absolute; bottom: 15px; left: 18px; z-index: 1; color: white; font-size: 10px; letter-spacing: .5px; }
+.static-review-notice { margin: 0; padding: 10px 12px; border-radius: 6px; color: #53614c; background: #edf2e8; font-size: 11px; line-height: 1.7; }
 
 @media (max-width: 760px) {
   .detail-steps { font-size: 10px; gap: 8px; }

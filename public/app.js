@@ -3,7 +3,7 @@ const root = document.documentElement;
 const icons = ["✳", "◌", "⌘", "⟁", "◈", "✺", "◒", "⌁", "◉", "⊹", "⟡"];
 const accentClasses = ["tone-lime", "tone-lavender", "tone-peach", "tone-blue", "tone-yellow"];
 const pageSize = 9;
-const state = { items: [], invites: {}, reviews: [], filter: "全部", query: "", sort: "recommended", count: pageSize, selected: null };
+const state = { items: [], invites: {}, reviews: [], filter: "全部", query: "", sort: "recommended", count: pageSize, selected: null, staticMode: false };
 const categoryColor = { 视频教程: "tone-lime", 每日福利: "tone-lavender", 注册额度: "tone-peach", 免费资源: "tone-blue" };
 let toastTimeout;
 
@@ -17,6 +17,16 @@ function summary(item) {
 
 function reviewsFor(id) {
   return state.reviews.filter((review) => review.itemId === id);
+}
+
+function apiUrl(endpoint) {
+  return new URL("api/" + endpoint, document.baseURI);
+}
+
+async function staticData(file) {
+  const response = await fetch(new URL("data/" + file, document.baseURI));
+  if (!response.ok) throw new Error("无法读取静态资源数据");
+  return response.json();
 }
 
 function reviewStats(id) {
@@ -51,7 +61,7 @@ function renderCards() {
   const all = visibleItems();
   const shown = all.slice(0, state.count);
   $("#item-count").textContent = String(state.items.length).padStart(2, "0");
-  $("#result-count").textContent = all.length + " 件在这里" + (state.filter !== "全部" ? " · " + state.filter : " · 现在从第 1 件开始找");
+  $("#result-count").textContent = all.length + " 件在这里" + (state.filter !== "全部" ? " · " + state.filter : " · 现在从第 1 件开始找") + (state.staticMode ? " · 静态只读模式" : "");
   $("#empty-state").hidden = all.length > 0;
   $("#resource-grid").innerHTML = shown.map((item, index) => {
     const stats = reviewStats(item.id);
@@ -119,28 +129,53 @@ function showToast(message) {
   toastTimeout = setTimeout(() => toast.classList.remove("is-visible"), 2400);
 }
 
+function renderDetail(item) {
+  $("#detail-content").innerHTML = formatDetails(item);
+  if (!state.staticMode) return;
+  const form = $("#review-form");
+  const notice = document.createElement("p");
+  notice.className = "static-review-notice";
+  notice.textContent = "静态托管仅支持浏览，评论无法保存；评论功能请使用本地服务。";
+  form.prepend(notice);
+  form.querySelectorAll("input, textarea, button").forEach((control) => {
+    control.disabled = true;
+  });
+}
+
 function openDetail(id) {
   const item = state.items.find((entry) => entry.id === id);
   if (!item) return;
   state.selected = item;
-  $("#detail-content").innerHTML = formatDetails(item);
+  renderDetail(item);
   $("#detail-dialog").showModal();
 }
 
 async function loadReviews() {
-  const response = await fetch("/api/reviews");
+  const response = await fetch(apiUrl("reviews"));
   if (!response.ok) throw new Error("无法读取评论");
   state.reviews = await response.json();
 }
 
 async function load() {
   try {
-    const [dataResponse, reviewResponse] = await Promise.all([fetch("/api/items"), fetch("/api/reviews")]);
-    if (!dataResponse.ok || !reviewResponse.ok) throw new Error("读取数据失败");
-    const data = await dataResponse.json();
+    const [dataResponse, reviewResponse] = await Promise.all([fetch(apiUrl("items")), fetch(apiUrl("reviews"))]);
+    let data;
+    if (dataResponse.status === 404 && reviewResponse.status === 404) {
+      const [sites, invites, reviews] = await Promise.all([
+        staticData("sites.json"),
+        staticData("invites.json"),
+        staticData("reviews.json")
+      ]);
+      data = { items: sites.sites, invites };
+      state.reviews = reviews;
+      state.staticMode = true;
+    } else {
+      if (!dataResponse.ok || !reviewResponse.ok) throw new Error("读取数据失败");
+      data = await dataResponse.json();
+      state.reviews = await reviewResponse.json();
+    }
     state.items = data.items || [];
     state.invites = data.invites || {};
-    state.reviews = await reviewResponse.json();
     $("#feature-image").src = "https://i.ytimg.com/vi/Jiqw82JgJ0c/hqdefault.jpg";
     renderFilters();
     renderCards();
@@ -227,7 +262,7 @@ $("#detail-content").addEventListener("submit", async (event) => {
   const submit = form.querySelector(".submit-review");
   submit.disabled = true;
   try {
-    const response = await fetch("/api/reviews", {
+    const response = await fetch(apiUrl("reviews"), {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ itemId: state.selected.id, name: form.elements.name.value, message: form.elements.message.value, rating })
@@ -235,7 +270,7 @@ $("#detail-content").addEventListener("submit", async (event) => {
     const result = await response.json();
     if (!response.ok) throw new Error(result.error || "评论没有成功保存");
     state.reviews.unshift(result);
-    $("#detail-content").innerHTML = formatDetails(state.selected);
+    renderDetail(state.selected);
     renderCards();
     showToast("评论已保存，谢谢你分享体验");
   } catch (error) {
