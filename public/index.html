@@ -22,7 +22,7 @@
       <section class="hero" aria-labelledby="hero-title">
         <div class="hero-inner">
           <div class="hero-copy">
-            <p class="eyebrow"><span class="live-dot"></span> 免费资源收藏集 <span class="eyebrow-index">NO. 001—031</span></p>
+            <p class="eyebrow"><span class="live-dot"></span> 免费资源收藏集 <span class="eyebrow-index" id="eyebrow-index">NO. 001—031</span></p>
             <h1 id="hero-title">把免费这件事，<br /><span>认真收起来。</span></h1>
             <p class="hero-intro">每条资源，都是一件值得试试的免费东西。先看清规则，再去用，最后把体验留下来。</p>
             <a class="hero-cta" href="#resources">逛逛资源库 <span aria-hidden="true">↓</span></a>
@@ -39,7 +39,7 @@
         <div class="catalog-heading"><div><p class="eyebrow dark-eyebrow">THE COLLECTION</p><h2 id="catalog-title">今日，收了 <span id="item-count">—</span> 件</h2></div><p class="catalog-note">点开一件，看规则、入口和大家的真实评分。</p></div>
         <div class="toolbar"><label class="search-box"><span class="search-mark" aria-hidden="true"></span><input id="search" type="search" autocomplete="off" placeholder="搜索资源、模型或关键词" aria-label="搜索资源" /><kbd>⌘ K</kbd></label><div class="sort-control" role="group" aria-label="资源排序"><button type="button" class="sort-button is-selected" data-sort="recommended">精选</button><button type="button" class="sort-button" data-sort="rating">评分</button></div></div>
         <div class="filter-row" id="filters" role="group" aria-label="按类型筛选"></div>
-        <div class="result-line"><span id="result-count">正在整理目录…</span><span>数据以官网当前规则为准</span></div>
+        <div class="result-line"><span id="result-count">正在整理目录…</span><span id="data-updated">数据以官网当前规则为准</span></div>
         <div class="resource-grid" id="resource-grid" aria-live="polite"></div>
         <div class="empty-state" id="empty-state" hidden>没有找到匹配的资源。换个关键词试试。</div>
         <div class="load-more-wrap"><button class="load-more" id="load-more" type="button">再看一些 <span aria-hidden="true">↓</span></button></div>

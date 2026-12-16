@@ -10,7 +10,23 @@
 
 资源列表从 data/sites.json 读取。邀请码或邀请链接在 data/invites.json 中按资源 ID 配置，两项留空时，页面使用资源数据里的无推广入口。评论和星级评分保存在 data/reviews.json。
 
-手动修改邀请数据后，重启 Node 服务即可生效。原始资源需要重新整理时，可以把 JSON 文件路径传给 npm run prepare:data -- 原始文件路径。整理过程会清除旧推广参数，并保留当前 data/invites.json 配置。
+手动修改邀请数据后，重启 Node 服务即可生效。原始资源需要重新整理时，可以把 JSON 文件路径传给 `npm run prepare:data -- 原始文件路径`。整理过程会清除旧推广参数，并保留当前 `data/invites.json` 配置。
+
+需要一键同步上游 GitHub 仓库（`panxunying/ai-coding-welfare`）、刷新 `data/curated-sources.json` 中 GitHub 精选仓库的实时 Stars/更新时间、合并 X 热门精选条目并重建 `dist/` 时，运行：
+
+```bash
+npm run refresh:data
+```
+
+如果只需要按当前 `data/` 重新生成静态站点，可运行 `npm run build`（即 `node scripts/build-static.mjs`）。
+
+## 本机配置命令
+
+仓库提供 `scripts/sysinfo.py`，用于打印当前运行环境的系统、CPU、GPU/显示、内存、磁盘、网络和运行时版本：
+
+- `npm run sysinfo`（输出纯 JSON 时可用 `npm run -s sysinfo -- --json`）
+- `./scripts/sysinfo.py`（支持 `--json`、`--no-color`、`-h`）
+- 如需在任意目录直接运行 `sysinfo`，可执行 `ln -sf "$PWD/scripts/sysinfo.py" ~/.local/bin/sysinfo` 或 `npm link`。
 
 ## 部署
 

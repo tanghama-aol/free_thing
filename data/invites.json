@@ -3,6 +3,54 @@
     "code": "",
     "url": ""
   },
+  "gh-awesome-free-llm-apis": {
+    "code": "",
+    "url": ""
+  },
+  "gh-awesome-free-ai-apis": {
+    "code": "",
+    "url": ""
+  },
+  "gh-free-llm": {
+    "code": "",
+    "url": ""
+  },
+  "gh-awesome-free-ai-coding": {
+    "code": "",
+    "url": ""
+  },
+  "gh-free-for-dev": {
+    "code": "",
+    "url": ""
+  },
+  "x-google-ai-studio": {
+    "code": "",
+    "url": ""
+  },
+  "x-openrouter-free": {
+    "code": "",
+    "url": ""
+  },
+  "x-groq-free": {
+    "code": "",
+    "url": ""
+  },
+  "x-cerebras-inference": {
+    "code": "",
+    "url": ""
+  },
+  "x-nvidia-nim": {
+    "code": "",
+    "url": ""
+  },
+  "x-cloudflare-workers-ai": {
+    "code": "",
+    "url": ""
+  },
+  "x-siliconflow-free": {
+    "code": "",
+    "url": ""
+  },
   "docode": {
     "code": "",
     "url": ""
@@ -12,6 +60,10 @@
     "url": ""
   },
   "chatflowsai": {
+    "code": "",
+    "url": ""
+  },
+  "omniai": {
     "code": "",
     "url": ""
   },
@@ -48,10 +100,6 @@
     "url": ""
   },
   "anyrouter": {
-    "code": "",
-    "url": ""
-  },
-  "omniai": {
     "code": "",
     "url": ""
   },

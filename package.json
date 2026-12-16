@@ -3,9 +3,15 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
+  "bin": {
+    "sysinfo": "scripts/sysinfo.py"
+  },
   "scripts": {
     "prepare:data": "node scripts/import-resources.mjs",
+    "refresh:data": "node scripts/refresh-data.mjs",
+    "build": "node scripts/build-static.mjs",
     "dev": "node server.mjs",
-    "start": "node server.mjs"
+    "start": "node server.mjs",
+    "sysinfo": "python3 scripts/sysinfo.py"
   }
 }

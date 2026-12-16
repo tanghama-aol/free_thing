@@ -3,7 +3,27 @@
     "title": "免费事 · 免费资源收藏集",
     "tagline": "每次发现，收集一件值得试试的免费东西。",
     "source": "https://panxunying.github.io/ai-coding-welfare/",
+    "sources": {
+      "upstreamGithub": {
+        "repo": "panxunying/ai-coding-welfare",
+        "url": "https://panxunying.github.io/ai-coding-welfare/",
+        "count": 30
+      },
+      "githubCurated": {
+        "file": "data/curated-sources.json#github",
+        "count": 5
+      },
+      "xCurated": {
+        "file": "data/curated-sources.json#x",
+        "count": 7
+      },
+      "featured": {
+        "file": "data/curated-sources.json#featured",
+        "count": 1
+      }
+    },
     "lastImported": "2026-12-16",
+    "lastRefreshedAt": "2026-12-16T09:07:59.353Z",
     "sourceLicense": "MIT"
   },
   "sites": [
@@ -50,6 +70,617 @@
         "title": "【超级个体 18】订了Gemini别只拿来聊天！每月429小时L4云端显卡跑ComfyUI，附Antigravity自动部署Skill",
         "url": "https://www.youtube.com/watch?v=Jiqw82JgJ0c"
       },
+      "mirrors": [],
+      "community": []
+    },
+    {
+      "id": "gh-awesome-free-llm-apis",
+      "name": "Awesome Free LLM APIs",
+      "subtitle": "专注收录提供永久免费层（不含限时试用）的 LLM 推理 API 清单，附限速与隐私政策标注。",
+      "homeUrl": "https://github.com/mnfst/awesome-free-llm-apis",
+      "signupUrl": "https://github.com/mnfst/awesome-free-llm-apis",
+      "docsUrl": "https://github.com/mnfst/awesome-free-llm-apis#readme",
+      "category": "GitHub 精选",
+      "sourceType": "github-curated",
+      "githubRepo": "mnfst/awesome-free-llm-apis",
+      "recommended": true,
+      "tags": [
+        "GitHub 开源",
+        "永久免费层",
+        "LLM API",
+        "OpenAI 兼容"
+      ],
+      "credits": {
+        "signup": null,
+        "invite": null,
+        "dailyCheckin": null,
+        "dailyNote": "专注收录永久免费层 LLM API（不含限时试用）",
+        "unit": "free"
+      },
+      "highlights": [
+        "严格区分永久免费层与限时体验额度，避免试用过期后频繁迁移接口。",
+        "详细整理各厂商的 RPM（每分钟请求数）、TPD（每日 Token 上限）及上下文窗口限制。",
+        "标注各免费 API 是否提供 OpenAI 兼容端点以及提示词是否用于模型训练。"
+      ],
+      "guide": [
+        "打开 GitHub 仓库主页，在 README 表格中按所需模型和免费配额筛选服务商。",
+        "优先查看标注为 OpenAI 兼容的服务商，方便直接接入常用客户端或脚本。",
+        "点击对应服务商的官方入口申请 API Key，并按文档配置 Base URL。"
+      ],
+      "register": {
+        "methods": [
+          "无需注册即可浏览 GitHub 清单"
+        ],
+        "requirements": [
+          "具体 API Key 需前往清单内各服务商官网按其规则申请，部分需要手机号或账号验证。"
+        ]
+      },
+      "caveats": [
+        "仓库只做聚合索引，各平台免费额度和是否将免费层数据用于训练会随时间调整。",
+        "调用前请核对目标服务商最新 Rate Limits 和数据隐私条款，避免在免费层传入敏感数据。"
+      ],
+      "mirrors": [],
+      "community": [],
+      "githubStats": {
+        "stars": 15345,
+        "forks": 1951,
+        "pushedAt": "2026-12-15",
+        "fetchedAt": "2026-12-16"
+      }
+    },
+    {
+      "id": "gh-awesome-free-ai-apis",
+      "name": "Awesome Free AI APIs",
+      "subtitle": "持续核验的免费 AI API 与多模型目录，汇总可用模型列表、聚合路由与开发接入方式。",
+      "homeUrl": "https://github.com/RitOnchain/awesome-free-ai-apis",
+      "signupUrl": "https://github.com/RitOnchain/awesome-free-ai-apis",
+      "docsUrl": "https://github.com/RitOnchain/awesome-free-ai-apis#readme",
+      "category": "GitHub 精选",
+      "sourceType": "github-curated",
+      "githubRepo": "RitOnchain/awesome-free-ai-apis",
+      "recommended": false,
+      "tags": [
+        "GitHub 开源",
+        "多模型聚合",
+        "AI API",
+        "免费额度"
+      ],
+      "credits": {
+        "signup": null,
+        "invite": null,
+        "dailyCheckin": null,
+        "dailyNote": "持续核验的多厂商免费 AI API 与模型目录",
+        "unit": "free"
+      },
+      "highlights": [
+        "覆盖主流开源与闭源大模型的免费推理入口，适合对比不同生态的高并发免费额度。",
+        "整理多厂商聚合平台与路由配置说明，方便在原型开发或编程工具中快速切换模型。",
+        "社区更新频率高，能够较快反映模型下线或额度变更情况。"
+      ],
+      "guide": [
+        "访问仓库 README，浏览按厂商或能力分类的免费 AI API 列表。",
+        "根据自己需要的模型类型（对话、代码、多模态）选择仍在活跃状态的提供方。",
+        "参照对应平台的接入文档测试基础接口连通性与限流策略。"
+      ],
+      "register": {
+        "methods": [
+          "无需注册即可查阅仓库"
+        ],
+        "requirements": [
+          "实际调用第三方接口需遵循各 API 提供方的注册、风控及区域访问要求。"
+        ]
+      },
+      "caveats": [
+        "第三方免费节点或公益路由的稳定性差异较大，不建议直接用于核心生产环境。",
+        "部分厂商仅限非商用或测试用途，使用前请确认服务条款。"
+      ],
+      "mirrors": [],
+      "community": [],
+      "githubStats": {
+        "stars": 3015,
+        "forks": 359,
+        "pushedAt": "2026-12-10",
+        "fetchedAt": "2026-12-16"
+      }
+    },
+    {
+      "id": "gh-free-llm",
+      "name": "Free-LLM & Router",
+      "subtitle": "每日核验免绑卡免费 LLM API 配额，并附带支持自动故障转移的本地统一路由方案。",
+      "homeUrl": "https://github.com/nejib1/Free-LLM",
+      "signupUrl": "https://github.com/nejib1/Free-LLM",
+      "docsUrl": "https://github.com/nejib1/Free-LLM#readme",
+      "category": "GitHub 精选",
+      "sourceType": "github-curated",
+      "githubRepo": "nejib1/Free-LLM",
+      "recommended": false,
+      "tags": [
+        "GitHub 开源",
+        "免费路由",
+        "免信用卡",
+        "CLI 编程"
+      ],
+      "credits": {
+        "signup": null,
+        "invite": null,
+        "dailyCheckin": null,
+        "dailyNote": "每日核验免绑卡免费层，附 OpenAI/Anthropic 故障转移路由",
+        "unit": "free"
+      },
+      "highlights": [
+        "重点筛选无需绑定信用卡的免费 LLM API 服务商，并标注每日请求与速率上限。",
+        "提供 Free-LLM Router 工具，将多个免费平台聚合为单一 OpenAI/Anthropic 兼容端点。",
+        "支持在某一家免费额度耗尽或限流时自动切换备选渠道，适合接入 CLI 编程助手。"
+      ],
+      "guide": [
+        "查看仓库内的服务商列表，挑选不需要绑卡的平台注册并获取多个免费 API Key。",
+        "若需统一接入编程工具，可按仓库说明部署或运行 Free-LLM Router。",
+        "在本地工具中将 Base URL 指向路由地址并配置降级顺序。"
+      ],
+      "register": {
+        "methods": [
+          "开源项目直接克隆或浏览文档"
+        ],
+        "requirements": [
+          "使用路由器前需要自行准备至少一个有效免费 API Key；运行本地脚本需按仓库要求安装依赖。"
+        ]
+      },
+      "caveats": [
+        "多账号或多 Key 聚合轮询需遵守各上游平台的使用政策，避免触发风控封号。",
+        "不同上游模型的能力和上下文长度不一致，自动切换可能导致输出风格波动。"
+      ],
+      "mirrors": [],
+      "community": [],
+      "githubStats": {
+        "stars": 1349,
+        "forks": 190,
+        "pushedAt": "2026-12-16",
+        "fetchedAt": "2026-12-16"
+      }
+    },
+    {
+      "id": "gh-awesome-free-ai-coding",
+      "name": "Awesome Free AI Coding",
+      "subtitle": "面向编程 Agent 与本地 IDE 插件的合规免费 AI API 及开源权重模型索引。",
+      "homeUrl": "https://github.com/mvalentsev/awesome-free-ai-coding",
+      "signupUrl": "https://github.com/mvalentsev/awesome-free-ai-coding",
+      "docsUrl": "https://github.com/mvalentsev/awesome-free-ai-coding#readme",
+      "category": "GitHub 精选",
+      "sourceType": "github-curated",
+      "githubRepo": "mvalentsev/awesome-free-ai-coding",
+      "recommended": false,
+      "tags": [
+        "GitHub 开源",
+        "AI 编程",
+        "IDE 插件",
+        "合规免费"
+      ],
+      "credits": {
+        "signup": null,
+        "invite": null,
+        "dailyCheckin": null,
+        "dailyNote": "面向编程 Agent 与 IDE 的合规免费 API 与开源模型索引",
+        "unit": "free"
+      },
+      "highlights": [
+        "聚焦代码补全、重构和终端 Agent 场景，过滤灰色渠道，主打官方合规免费层。",
+        "涵盖免信用卡试用、永久免费接口及适合本地部署的开源代码模型清单。",
+        "对编程场景关心的代码上下文长度、工具调用支持和并发限制有针对性说明。"
+      ],
+      "guide": [
+        "进入仓库查看针对编码助手和 IDE 插件推荐的免费提供方。",
+        "确认目标接口是否支持 Function Calling / Tool Use，以满足 Agent 类工具需求。",
+        "在编辑器插件或 CLI 配置中填入对应模型名与端点地址。"
+      ],
+      "register": {
+        "methods": [
+          "直接访问 GitHub 仓库查看"
+        ],
+        "requirements": [
+          "云端免费接口需按对应官方流程注册账号；本地模型方案需要足够的本机硬件算力。"
+        ]
+      },
+      "caveats": [
+        "部分免费接口在长上下文代码检索场景下容易触发 TPM 限流。",
+        "工作项目代码涉及商业保密时，务必先确认免费接口的数据留存和训练政策。"
+      ],
+      "mirrors": [],
+      "community": [],
+      "githubStats": {
+        "stars": 343,
+        "forks": 45,
+        "pushedAt": "2026-12-16",
+        "fetchedAt": "2026-12-16"
+      }
+    },
+    {
+      "id": "gh-free-for-dev",
+      "name": "Free for Developers",
+      "subtitle": "GitHub 上长期维护的开发者免费层百科，涵盖云托管、数据库、CI/CD、监控与各类 API。",
+      "homeUrl": "https://free-for.dev/",
+      "signupUrl": "https://github.com/ripienaar/free-for-dev",
+      "docsUrl": "https://github.com/ripienaar/free-for-dev#readme",
+      "category": "GitHub 精选",
+      "sourceType": "github-curated",
+      "githubRepo": "ripienaar/free-for-dev",
+      "recommended": false,
+      "tags": [
+        "GitHub 开源",
+        "开发者免费层",
+        "云服务",
+        "SaaS/PaaS"
+      ],
+      "credits": {
+        "signup": null,
+        "invite": null,
+        "dailyCheckin": null,
+        "dailyNote": "GitHub 长期维护的开发者免费云服务、托管与工具大全",
+        "unit": "free"
+      },
+      "highlights": [
+        "覆盖面极广，包含 IaaS/PaaS、静态托管、Serverless 数据库、对象存储、邮件发送与安全工具。",
+        "对独立开发者搭建小项目、验证想法和低成本部署非常实用。",
+        "由全球开发者长期提交 PR 维护，明确标出各平台免费层边界。"
+      ],
+      "guide": [
+        "访问 free-for.dev 网页版或 GitHub 仓库，按左侧分类导航定位所需基础设施。",
+        "对比同类服务的免费配额（如每月带宽、数据库行数、构建分钟数）。",
+        "选定后前往官网注册并设置用量告警，防止超出免费阈值。"
+      ],
+      "register": {
+        "methods": [
+          "公开网站与 GitHub 仓库免登录浏览"
+        ],
+        "requirements": [
+          "清单中部分云厂商虽然提供免费层，但注册时仍可能要求绑定银行卡进行身份核验。"
+        ]
+      },
+      "caveats": [
+        "部分服务的免费层有休眠机制或仅面向非商业个人项目。",
+        "云服务商调整定价较为频繁，使用前请以服务商官网最新 Pricing 页面为准。"
+      ],
+      "mirrors": [],
+      "community": [],
+      "githubStats": {
+        "stars": 145643,
+        "forks": 15831,
+        "pushedAt": "2026-12-16",
+        "fetchedAt": "2026-12-16"
+      }
+    },
+    {
+      "id": "x-google-ai-studio",
+      "name": "Google AI Studio (Gemini API)",
+      "subtitle": "无需绑定信用卡即可获取 Gemini API Key，Gemini Flash 系列提供长期免费层配额，社区高频推荐。",
+      "homeUrl": "https://aistudio.google.com/",
+      "signupUrl": "https://aistudio.google.com/apikey",
+      "docsUrl": "https://ai.google.dev/gemini-api/docs/rate-limits",
+      "category": "X 热门",
+      "sourceType": "x-curated",
+      "recommended": true,
+      "tags": [
+        "X 热门",
+        "Gemini",
+        "免信用卡",
+        "永久免费层"
+      ],
+      "credits": {
+        "signup": null,
+        "invite": null,
+        "dailyCheckin": null,
+        "dailyNote": "Gemini Flash 免费层免绑卡（约 5–15 RPM / 最高 150 万 TPD）",
+        "unit": "free"
+      },
+      "highlights": [
+        "使用普通 Google 账号登录即可创建 API Key，无需绑定信用卡即可启用免费层。",
+        "Gemini Flash 系列具备大上下文窗口与多模态理解能力，日常原型测试与脚本任务足够充裕。",
+        "提供网页端 Playground 与完整官方 SDK，同时支持 OpenAI 兼容接口路径。"
+      ],
+      "guide": [
+        "使用符合地区资格的 Google 账号打开 Google AI Studio。",
+        "在 API Keys 页面点击创建密钥，选择新建或默认 Google Cloud 项目。",
+        "参照官方 Rate Limits 文档选择支持免费层的 Gemini Flash 模型开始调用。"
+      ],
+      "register": {
+        "methods": [
+          "Google 账号登录"
+        ],
+        "requirements": [
+          "需满足账号年龄与受支持地区要求，无需信用卡即可使用免费层。"
+        ]
+      },
+      "caveats": [
+        "免费层提交的提示词与模型响应可能被 Google 用于改进产品与模型训练；切勿传入机密信息。",
+        "部分 Pro 或预览版模型在免费层配额极低甚至仅限付费账单使用，实际 RPM/TPD 以官网为准。"
+      ],
+      "mirrors": [],
+      "community": []
+    },
+    {
+      "id": "x-openrouter-free",
+      "name": "OpenRouter 免费模型 (:free)",
+      "subtitle": "聚合数百家厂商模型，带 :free 后缀的开源模型免费调用，一个 OpenAI 兼容接口即可切换。",
+      "homeUrl": "https://openrouter.ai/",
+      "signupUrl": "https://openrouter.ai/models?max_price=0",
+      "docsUrl": "https://openrouter.ai/docs/limits",
+      "category": "X 热门",
+      "sourceType": "x-curated",
+      "recommended": true,
+      "tags": [
+        "X 热门",
+        "OpenAI 兼容",
+        "多模型聚合",
+        "免费模型"
+      ],
+      "credits": {
+        "signup": null,
+        "invite": null,
+        "dailyCheckin": null,
+        "dailyNote": ":free 模型 20 RPM / 50 次/日（累计充值 $10+ 升至 1000 次/日）",
+        "unit": "free"
+      },
+      "highlights": [
+        "原生提供标准 OpenAI 兼容 API（https://openrouter.ai/api/v1），主流客户端和代码工具可直接接入。",
+        "模型目录中专门提供 `max_price=0` 与 `:free` 后缀模型，零余额账号也能直接测试。",
+        "免费模型按账户历史累计充值分级：未充值账号每日 50 次请求，累计充值满 $10 后提升至每日 1,000 次请求。"
+      ],
+      "guide": [
+        "注册并登录 OpenRouter，在 Keys 页面生成一个新的 API Key。",
+        "在 Models 页面筛选 Free 模型，复制带 `:free` 后缀的完整模型 ID。",
+        "将客户端 Base URL 设为 `https://openrouter.ai/api/v1` 即可免费发起测试。"
+      ],
+      "register": {
+        "methods": [
+          "邮箱、Google 或 GitHub 登录"
+        ],
+        "requirements": [
+          "注册账号即可免费调用 `:free` 模型（20 RPM / 50 RPD）；不强制绑定支付方式。"
+        ]
+      },
+      "caveats": [
+        "免费模型的可用性与限流情况取决于上游算力提供方，高峰期可能返回限流或排队错误。",
+        "部分 `:free` 路由可能允许上游记录请求数据，需在后台 Privacy 设置中核对数据留存选项。"
+      ],
+      "mirrors": [],
+      "community": []
+    },
+    {
+      "id": "x-groq-free",
+      "name": "Groq 极速推理免费层",
+      "subtitle": "以 LPU 低延迟著称的开源大模型推理平台，免绑卡提供按组织计算的免费调用配额。",
+      "homeUrl": "https://console.groq.com/",
+      "signupUrl": "https://console.groq.com/keys",
+      "docsUrl": "https://console.groq.com/docs/rate-limits",
+      "category": "X 热门",
+      "sourceType": "x-curated",
+      "recommended": false,
+      "tags": [
+        "X 热门",
+        "极速推理",
+        "OpenAI 兼容",
+        "免信用卡"
+      ],
+      "credits": {
+        "signup": null,
+        "invite": null,
+        "dailyCheckin": null,
+        "dailyNote": "免绑卡按组织限速（常见旗舰开源模型约 30 RPM / 1000 RPD）",
+        "unit": "free"
+      },
+      "highlights": [
+        "推理吞吐速度极高，特别适合需要实时响应的交互式助手、代码补全或语音对话链路。",
+        "提供 OpenAI 兼容端点（https://api.groq.com/openai/v1），迁移代码几乎零成本。",
+        "无需绑定信用卡，常见文本模型可享受约 30 RPM / 1,000 RPD 的免费测试配额。"
+      ],
+      "guide": [
+        "使用邮箱或 GitHub/Google 账号登录 GroqCloud 控制台。",
+        "进入 API Keys 页面创建密钥，并在 Rate Limits 文档确认各模型的 RPM/TPM/TPD 配额。",
+        "通过 OpenAI SDK 将 `base_url` 替换为 `https://api.groq.com/openai/v1` 即可调用。"
+      ],
+      "register": {
+        "methods": [
+          "邮箱、Google 或 GitHub 登录"
+        ],
+        "requirements": [
+          "免信用卡注册；免费层配额按组织（Organization）维度统计。"
+        ]
+      },
+      "caveats": [
+        "免费层的 TPM（每分钟 Token）和 TPD（每日 Token，约 200K 量级）相对有限，不适合超长上下文批处理。",
+        "不同模型配额差异较大，上线前请查阅控制台实时 Rate Limits 列表。"
+      ],
+      "mirrors": [],
+      "community": []
+    },
+    {
+      "id": "x-cerebras-inference",
+      "name": "Cerebras 晶圆级极速 API",
+      "subtitle": "基于晶圆级芯片的高速开源模型推理服务，提供免绑卡开发者体验层与极低首字延迟。",
+      "homeUrl": "https://cloud.cerebras.ai/",
+      "signupUrl": "https://cloud.cerebras.ai/",
+      "docsUrl": "https://cerebras-inference.mintlify.site/rate-limits",
+      "category": "X 热门",
+      "sourceType": "x-curated",
+      "recommended": false,
+      "tags": [
+        "X 热门",
+        "极速推理",
+        "OpenAI 兼容",
+        "开源模型"
+      ],
+      "credits": {
+        "signup": null,
+        "invite": null,
+        "dailyCheckin": null,
+        "dailyNote": "提供免绑卡开发者体验层（支持开源大模型，限速与上下文以官网为准）",
+        "unit": "free"
+      },
+      "highlights": [
+        "输出速度可达每秒数千 Tokens，在 X 开发者社区常被用于评测极速 Agent 循环。",
+        "支持主流开源大模型（如 gpt-oss、Qwen 系列），并提供 OpenAI 兼容接口。",
+        "基础体验层无需绑定信用卡即可获取 API Key 并开始测试。"
+      ],
+      "guide": [
+        "前往 Cerebras Cloud 注册并登录开发者控制台。",
+        "生成 API Key，并在文档中核对当前可免费使用的模型名称。",
+        "按 OpenAI 兼容格式配置接口端点并控制单次请求上下文大小。"
+      ],
+      "register": {
+        "methods": [
+          "邮箱或第三方账号登录"
+        ],
+        "requirements": [
+          "基础开发者体验层免信用卡；更高并发和完整上下文窗口需切换至付费或绑定支付方式。"
+        ]
+      },
+      "caveats": [
+        "免费层存在较严格的 RPM、TPM（如每分钟未缓存 Token 上限）及默认上下文长度限制。",
+        "免费规则与促销额度会随平台策略调整，使用前请核对 Rate Limits 文档。"
+      ],
+      "mirrors": [],
+      "community": []
+    },
+    {
+      "id": "x-nvidia-nim",
+      "name": "NVIDIA NIM 托管推理",
+      "subtitle": "NVIDIA 开发者计划提供的云端模型试跑平台，免绑卡体验数十款主流开源与商用模型。",
+      "homeUrl": "https://build.nvidia.com/",
+      "signupUrl": "https://build.nvidia.com/",
+      "docsUrl": "https://docs.api.nvidia.com/nim/reference/llm-apis",
+      "category": "X 热门",
+      "sourceType": "x-curated",
+      "recommended": false,
+      "tags": [
+        "X 热门",
+        "NVIDIA",
+        "OpenAI 兼容",
+        "非商用免费"
+      ],
+      "credits": {
+        "signup": null,
+        "invite": null,
+        "dailyCheckin": null,
+        "dailyNote": "开发者账号免绑卡体验多款开源/商用模型（动态限流、仅限非商用原型）",
+        "unit": "free"
+      },
+      "highlights": [
+        "汇聚多款大模型、代码模型与多模态模型，网页端可直接交互体验并导出代码片段。",
+        "使用标准的 OpenAI 兼容端点（https://integrate.api.nvidia.com/v1），便于本地工具集成。",
+        "无需绑定信用卡，加入 NVIDIA Developer Program 即可申请 API Key。"
+      ],
+      "guide": [
+        "访问 build.nvidia.com 并使用 NVIDIA 开发者账号登录（通常需要手机号验证）。",
+        "在任意模型详情页点击 Get API Key 生成并保存密钥。",
+        "将接口请求发送至 `https://integrate.api.nvidia.com/v1` 进行原型验证。"
+      ],
+      "register": {
+        "methods": [
+          "NVIDIA 账号注册 + 手机号验证"
+        ],
+        "requirements": [
+          "免费托管接口仅限个人评估、学习与非商用原型开发，无需绑卡。"
+        ]
+      },
+      "caveats": [
+        "免费层的速率限制按模型及平台当前并发负载动态调整，高并发时可能出现排队或 429 限流。",
+        "不可直接用于商业生产服务，商用部署需购买 NVIDIA AI Enterprise 或自建容器推理。"
+      ],
+      "mirrors": [],
+      "community": []
+    },
+    {
+      "id": "x-cloudflare-workers-ai",
+      "name": "Cloudflare Workers AI",
+      "subtitle": "无需绑卡即可获得每天 10,000 Neurons 免费额度，直接在边缘节点运行开源 LLM 与嵌入模型。",
+      "homeUrl": "https://developers.cloudflare.com/workers-ai/",
+      "signupUrl": "https://dash.cloudflare.com/",
+      "docsUrl": "https://developers.cloudflare.com/workers-ai/platform/pricing/",
+      "category": "X 热门",
+      "sourceType": "x-curated",
+      "recommended": false,
+      "tags": [
+        "X 热门",
+        "边缘推理",
+        "每日重置",
+        "免信用卡"
+      ],
+      "credits": {
+        "signup": null,
+        "invite": null,
+        "dailyCheckin": null,
+        "dailyNote": "每日免费 10,000 Neurons（UTC 00:00 重置，免绑卡）",
+        "unit": "free"
+      },
+      "highlights": [
+        "免费计划每天赠送 10,000 Neurons（UTC 00:00 自动重置），无需绑定信用卡。",
+        "可与 Cloudflare Workers 无缝结合，也支持通过 REST API 或 OpenAI 兼容网关直接调用。",
+        "适合轻量级对话、文本摘要、向量嵌入（Embeddings）和分类等边缘计算场景。"
+      ],
+      "guide": [
+        "注册并登录 Cloudflare Dashboard，进入 Workers & Pages -> Workers AI。",
+        "通过 REST API Token 方式或新建 Worker 绑定 AI 变量开始调用。",
+        "参考官方 Pricing 文档查看不同模型消耗的 Neurons 数量，合理控制调用频率。"
+      ],
+      "register": {
+        "methods": [
+          "邮箱注册 Cloudflare 账号"
+        ],
+        "requirements": [
+          "Workers Free 计划免绑卡即可使用每日免费 Neurons 配额。"
+        ]
+      },
+      "caveats": [
+        "参数量较大的文本生成模型消耗 Neurons 较快，每日 10,000 额度较快耗尽。",
+        "超出每日免费配额后请求会被拒绝，除非主动升级并绑定付费方式。"
+      ],
+      "mirrors": [],
+      "community": []
+    },
+    {
+      "id": "x-siliconflow-free",
+      "name": "硅基流动 SiliconFlow 免费模型",
+      "subtitle": "国内直连友好的模型推理云，提供多款开源对话、翻译与 OCR 模型的免费调用入口。",
+      "homeUrl": "https://siliconflow.cn/",
+      "signupUrl": "https://cloud.siliconflow.cn/",
+      "docsUrl": "https://docs.siliconflow.cn/",
+      "category": "X 热门",
+      "sourceType": "x-curated",
+      "recommended": false,
+      "tags": [
+        "X 热门",
+        "国内直连",
+        "OpenAI 兼容",
+        "免费模型"
+      ],
+      "credits": {
+        "signup": null,
+        "invite": null,
+        "dailyCheckin": null,
+        "dailyNote": "部分开源对话、翻译与 OCR 模型支持免费调用（受 RPM/TPM 限制）",
+        "unit": "free"
+      },
+      "highlights": [
+        "国内网络环境可直连访问，同时提供海外站点（siliconflow.com），接入延迟较低。",
+        "模型广场中常驻一批标注为免费的开源模型（涵盖轻量对话、文本翻译及 OCR 工具），无需付费即可测试。",
+        "完全兼容 OpenAI API 协议，适配常见编程插件、沉浸式翻译和本地对话客户端。"
+      ],
+      "guide": [
+        "前往硅基流动控制台注册并完成账号认证，创建 API 密钥。",
+        "在模型广场筛选“免费”标签，确认当前处于免费状态的模型名称。",
+        "在工具中填入对应 Base URL（国内站为 `https://api.siliconflow.cn/v1`）与模型名即可使用。"
+      ],
+      "register": {
+        "methods": [
+          "手机号或邮箱注册"
+        ],
+        "requirements": [
+          "国内版账号通常需要手机号注册与基础验证。"
+        ]
+      },
+      "caveats": [
+        "免费模型清单会动态轮换调整，且免费调用受平台 RPM/TPM 限流约束。",
+        "根据平台条款，免费模型的输入和输出数据可能被用于改进服务质量，涉及敏感数据请切换付费实例。"
+      ],
       "mirrors": [],
       "community": []
     },
@@ -124,7 +755,8 @@
       ],
       "community": [],
       "remarks": "加qq群可以解锁超多福利",
-      "category": "每日福利"
+      "category": "每日福利",
+      "sourceType": "upstream-github"
     },
     {
       "id": "redapi",
@@ -214,7 +846,8 @@
       "community": [
         "QQ 群：894796942（发 /绑定 注册邮箱 领取新人福利。群内可 /签到、/查询）"
       ],
-      "category": "每日福利"
+      "category": "每日福利",
+      "sourceType": "upstream-github"
     },
     {
       "id": "chatflowsai",
@@ -285,6 +918,7 @@
         ],
         "requirements": [
           "注册可能需要站方发放的邀请码，请到官方入口查看申请方式。当前未配置本项目的邀请码。",
+          "注册可能需要站方发放的邀请码，请到官方入口查看申请方式。当前未配置本项目的邀请码。",
           "需要注册邀请码：先加入 Telegram 群 https://t.me/+FSgo-MTBEN5hNGY0，私聊群机器人获取注册邀请码（群里不刷屏，福利与操作都在私聊里完成）",
           "aff 推荐码只绑定推荐人，不能当注册邀请码用",
           "公开配置没有开启邮箱验证码和人机验证，也不限邮箱后缀",
@@ -309,7 +943,92 @@
         "Telegram 群（群名「King-AI 公益站」，进群私聊机器人领注册邀请码、新人额度与每小时签到）：https://t.me/+FSgo-MTBEN5hNGY0",
         "LINUX DO 原帖（历史说明与不定期余额兑换码）：https://linux.do/t/topic/3249865"
       ],
-      "category": "每日福利"
+      "category": "每日福利",
+      "sourceType": "upstream-github"
+    },
+    {
+      "id": "omniai",
+      "name": "OmniAI",
+      "subtitle": "AI 编程资源，部分活动需要站方邀请码。实际开放状态以官网为准。",
+      "remarks": "注册邀请码在 Telegram 机器人 https://t.me/OmniAI_cc_Assistant_Bot 领取。用本页链接注册，首次有效调用得 800 站内刀，累计有效消费满 500 站内刀再得 1000 站内刀",
+      "recommended": false,
+      "panel": "sub2api",
+      "credits": {
+        "signup": null,
+        "invite": null,
+        "dailyCheckin": null,
+        "approx": false,
+        "unit": "site-usd",
+        "note": "免费使用 GPT-6 系列 API，不限调用额度与次数。站方称之为站内 API 余额，站点未开放充值，按站内刀登记、不计入美元合计。"
+      },
+      "signupUrl": "https://sub.omniai.cc/register",
+      "homeUrl": "https://sub.omniai.cc/",
+      "docsUrl": null,
+      "statusApi": "https://sub.omniai.cc/api/v1/settings/public",
+      "pricingApi": null,
+      "mirrors": [],
+      "tags": [
+        "GPT-6",
+        "免费使用",
+        "不限调用额度",
+        "Sub2API"
+      ],
+      "highlights": [
+        "OmniAI 公益站 GPT-6 API 不限额度使用，量大管饱！",
+        "不必因为 TOKEN 成本而减少尝试，让更多精力回归创意和代码",
+        "注册还需要单独的注册邀请码：先在 Telegram 机器人 https://t.me/OmniAI_cc_Assistant_Bot 领取，再到本页链接打开的注册表单填写。官方群：https://t.me/omniai_zh"
+      ],
+      "endpoints": {
+        "anthropic": null,
+        "openai": null
+      },
+      "setup": {
+        "client": "控制台内查看",
+        "note": "登录 OmniAI 控制台查看 API 接入地址、可用模型和 API Key 创建说明。",
+        "steps": [
+          "在 Telegram 中打开 @OmniAI_cc_Assistant_Bot（https://t.me/OmniAI_cc_Assistant_Bot），按提示领取注册邀请码",
+          "按控制台说明获取 API Key、接入地址和模型 ID，再配置客户端。完成首次有效调用后可得 800 站内刀余额奖励"
+        ],
+        "dashboardUrl": "https://sub.omniai.cc/"
+      },
+      "modelsSummary": "GPT-6 系列",
+      "modelsNote": "支持 GPT-6 系列模型，登录控制台查看可用模型与接入说明。",
+      "faq": [
+        [
+          "OmniAI 提供多少免费额度？",
+          "GPT-6 系列 API 免费使用，不限调用额度与次数。"
+        ],
+        [
+          "如何获取 OmniAI 邀请码？",
+          "也可加入官方群 https://t.me/omniai_zh 交流。"
+        ],
+        [
+          "OmniAI 支持哪些模型和 API 地址？",
+          "提供 GPT-6 系列 API，具体模型名称及接入地址登录后在控制台查看。"
+        ]
+      ],
+      "register": {
+        "methods": [],
+        "requirements": [
+          "注册可能需要站方发放的邀请码，请到官方入口查看申请方式。当前未配置本项目的邀请码。",
+          "注册可能需要站方发放的邀请码，请到官方入口查看申请方式。当前未配置本项目的邀请码。",
+          "在 Telegram 机器人 @OmniAI_cc_Assistant_Bot（https://t.me/OmniAI_cc_Assistant_Bot）领取注册邀请码"
+        ]
+      },
+      "earnMore": [
+        "通过本页链接注册的账号累计有效消费满 500 站内刀后，再得 1000 站内刀受邀余额奖励",
+        "注册后在控制台「邀请好友」页复制自己的邀请链接：好友首次有效调用得 800 站内刀，累计有效消费满 500 站内刀后好友再得 1000 站内刀，你得 1000 邀请积分"
+      ],
+      "caveats": [
+        "邀请奖励规则以 OmniAI 控制台「邀请好友」页为准（2026-12-06 核对）：800 站内刀在首次有效调用（产生实际扣费）后发放，1000 站内刀要等累计有效消费满 500 站内刀。邀请或消费记录进入站方审核时，奖励可能被冻结或取消",
+        "站内余额以 $ 计价，站方称之为站内 API 余额，站点也未开放充值。本页按站内刀登记，不计入跨站美元合计"
+      ],
+      "community": [
+        "Telegram 机器人（领注册邀请码）：https://t.me/OmniAI_cc_Assistant_Bot",
+        "Telegram 群：https://t.me/omniai_zh"
+      ],
+      "category": "免费资源",
+      "sourceType": "upstream-github"
     },
     {
       "id": "xingchi",
@@ -380,7 +1099,8 @@
       "earnMore": [],
       "caveats": [],
       "community": [],
-      "category": "注册额度"
+      "category": "注册额度",
+      "sourceType": "upstream-github"
     },
     {
       "id": "jarvis",
@@ -470,7 +1190,8 @@
         "Telegram 交流群：https://t.me/jarvisai_do_group",
         "Telegram 频道：https://t.me/jarvisai_do"
       ],
-      "category": "每日福利"
+      "category": "每日福利",
+      "sourceType": "upstream-github"
     },
     {
       "id": "penguin",
@@ -560,7 +1281,8 @@
         "PenguinHarness GitHub：https://github.com/Prism-Shadow/penguin-harness",
         "MMSP 协议文档：https://mmsp.penguin.ooo/"
       ],
-      "category": "每日福利"
+      "category": "每日福利",
+      "sourceType": "upstream-github"
     },
     {
       "id": "keyruo",
@@ -650,7 +1372,8 @@
       "community": [
         "TG 群「keyruo公益」（领兑换码、签到、邀请）：https://t.me/+D78ZY7g6x4MzNDBh"
       ],
-      "category": "每日福利"
+      "category": "每日福利",
+      "sourceType": "upstream-github"
     },
     {
       "id": "muse",
@@ -747,7 +1470,8 @@
         "安全与隐私说明：https://muse.ai/security-and-privacy",
         "服务补充条款：https://muse.ai/terms"
       ],
-      "category": "注册额度"
+      "category": "注册额度",
+      "sourceType": "upstream-github"
     },
     {
       "id": "openminds",
@@ -824,6 +1548,7 @@
         ],
         "requirements": [
           "注册可能需要站方发放的邀请码，请到官方入口查看申请方式。当前未配置本项目的邀请码。",
+          "注册可能需要站方发放的邀请码，请到官方入口查看申请方式。当前未配置本项目的邀请码。",
           "邮箱注册需要验证码，并通过 Cloudflare 人机验证。只接受 Gmail、QQ、163、126、yeah.net、Foxmail、Outlook、Hotmail、Live、iCloud、me.com、Yahoo、Proton（proton.me / protonmail.com）、新浪和阿里云邮箱",
           "注册时要勾选同意《隐私说明》《使用条款》：仅限个人用 Codex CLI、Claude Code、Gemini CLI 编程，禁止倒卖、共享 key、批量或自动化刷量，违者封号。未满 18 周岁请勿使用",
           "无需注册邀请码。公开配置未开启找回密码，注册后请保存好密码"
@@ -847,7 +1572,8 @@
         "TG 频道（福利码、维护与额度通知）：https://t.me/openminds_one",
         "TG 交流群：https://t.me/openminds_one_chat"
       ],
-      "category": "每日福利"
+      "category": "每日福利",
+      "sourceType": "upstream-github"
     },
     {
       "id": "agentrouter",
@@ -914,7 +1640,8 @@
         "X: https://x.com/AgentRouter_0",
         "邮箱: agent_router_org@163.com"
       ],
-      "category": "每日福利"
+      "category": "每日福利",
+      "sourceType": "upstream-github"
     },
     {
       "id": "mirasim",
@@ -1018,7 +1745,8 @@
         "X: https://x.com/Mirasim_ADE",
         "邮箱: support@mirasim.ai"
       ],
-      "category": "注册额度"
+      "category": "注册额度",
+      "sourceType": "upstream-github"
     },
     {
       "id": "anyrouter",
@@ -1079,89 +1807,8 @@
         "只有 /v1/* 的中转接口不吃挑战，网页端偶发挑战失败时换个浏览器或稍后再试"
       ],
       "community": [],
-      "category": "每日福利"
-    },
-    {
-      "id": "omniai",
-      "name": "OmniAI",
-      "subtitle": "AI 编程资源，部分活动需要站方邀请码。实际开放状态以官网为准。",
-      "remarks": "注册邀请码在 Telegram 机器人 https://t.me/OmniAI_cc_Assistant_Bot 领取。用本页链接注册，首次有效调用得 800 站内刀，累计有效消费满 500 站内刀再得 1000 站内刀",
-      "recommended": false,
-      "panel": "sub2api",
-      "credits": {
-        "signup": null,
-        "invite": null,
-        "dailyCheckin": null,
-        "approx": false,
-        "unit": "site-usd",
-        "note": "免费使用 GPT-6 系列 API，不限调用额度与次数。站方称之为站内 API 余额，站点未开放充值，按站内刀登记、不计入美元合计。"
-      },
-      "signupUrl": "https://sub.omniai.cc/register",
-      "homeUrl": "https://sub.omniai.cc/",
-      "docsUrl": null,
-      "statusApi": "https://sub.omniai.cc/api/v1/settings/public",
-      "pricingApi": null,
-      "mirrors": [],
-      "tags": [
-        "GPT-6",
-        "免费使用",
-        "不限调用额度",
-        "Sub2API"
-      ],
-      "highlights": [
-        "OmniAI 公益站 GPT-6 API 不限额度使用，量大管饱！",
-        "不必因为 TOKEN 成本而减少尝试，让更多精力回归创意和代码",
-        "注册还需要单独的注册邀请码：先在 Telegram 机器人 https://t.me/OmniAI_cc_Assistant_Bot 领取，再到本页链接打开的注册表单填写。官方群：https://t.me/omniai_zh"
-      ],
-      "endpoints": {
-        "anthropic": null,
-        "openai": null
-      },
-      "setup": {
-        "client": "控制台内查看",
-        "note": "登录 OmniAI 控制台查看 API 接入地址、可用模型和 API Key 创建说明。",
-        "steps": [
-          "在 Telegram 中打开 @OmniAI_cc_Assistant_Bot（https://t.me/OmniAI_cc_Assistant_Bot），按提示领取注册邀请码",
-          "按控制台说明获取 API Key、接入地址和模型 ID，再配置客户端。完成首次有效调用后可得 800 站内刀余额奖励"
-        ],
-        "dashboardUrl": "https://sub.omniai.cc/"
-      },
-      "modelsSummary": "GPT-6 系列",
-      "modelsNote": "支持 GPT-6 系列模型，登录控制台查看可用模型与接入说明。",
-      "faq": [
-        [
-          "OmniAI 提供多少免费额度？",
-          "GPT-6 系列 API 免费使用，不限调用额度与次数。"
-        ],
-        [
-          "如何获取 OmniAI 邀请码？",
-          "也可加入官方群 https://t.me/omniai_zh 交流。"
-        ],
-        [
-          "OmniAI 支持哪些模型和 API 地址？",
-          "提供 GPT-6 系列 API，具体模型名称及接入地址登录后在控制台查看。"
-        ]
-      ],
-      "register": {
-        "methods": [],
-        "requirements": [
-          "注册可能需要站方发放的邀请码，请到官方入口查看申请方式。当前未配置本项目的邀请码。",
-          "在 Telegram 机器人 @OmniAI_cc_Assistant_Bot（https://t.me/OmniAI_cc_Assistant_Bot）领取注册邀请码"
-        ]
-      },
-      "earnMore": [
-        "通过本页链接注册的账号累计有效消费满 500 站内刀后，再得 1000 站内刀受邀余额奖励",
-        "注册后在控制台「邀请好友」页复制自己的邀请链接：好友首次有效调用得 800 站内刀，累计有效消费满 500 站内刀后好友再得 1000 站内刀，你得 1000 邀请积分"
-      ],
-      "caveats": [
-        "邀请奖励规则以 OmniAI 控制台「邀请好友」页为准（2026-12-06 核对）：800 站内刀在首次有效调用（产生实际扣费）后发放，1000 站内刀要等累计有效消费满 500 站内刀。邀请或消费记录进入站方审核时，奖励可能被冻结或取消",
-        "站内余额以 $ 计价，站方称之为站内 API 余额，站点也未开放充值。本页按站内刀登记，不计入跨站美元合计"
-      ],
-      "community": [
-        "Telegram 机器人（领注册邀请码）：https://t.me/OmniAI_cc_Assistant_Bot",
-        "Telegram 群：https://t.me/omniai_zh"
-      ],
-      "category": "免费资源"
+      "category": "每日福利",
+      "sourceType": "upstream-github"
     },
     {
       "id": "happycode",
@@ -1227,7 +1874,8 @@
       "community": [
         "QQ 群：367746547（找群主获取新人体验包）"
       ],
-      "category": "注册额度"
+      "category": "注册额度",
+      "sourceType": "upstream-github"
     },
     {
       "id": "primerelay",
@@ -1287,7 +1935,8 @@
       "community": [
         "官方 QQ 群：239561070"
       ],
-      "category": "每日福利"
+      "category": "每日福利",
+      "sourceType": "upstream-github"
     },
     {
       "id": "artbloom",
@@ -1354,7 +2003,8 @@
       "earnMore": [],
       "caveats": [],
       "community": [],
-      "category": "注册额度"
+      "category": "注册额度",
+      "sourceType": "upstream-github"
     },
     {
       "id": "codex-relay",
@@ -1407,7 +2057,8 @@
       "earnMore": [],
       "caveats": [],
       "community": [],
-      "category": "注册额度"
+      "category": "注册额度",
+      "sourceType": "upstream-github"
     },
     {
       "id": "omnirush",
@@ -1486,7 +2137,8 @@
         "赠额与模型信息来自投稿，未登录验证实际到账。每周额度的累积、重置规则及邀请奖励周期以控制台为准。"
       ],
       "community": [],
-      "category": "免费资源"
+      "category": "免费资源",
+      "sourceType": "upstream-github"
     },
     {
       "id": "conduit",
@@ -1563,7 +2215,8 @@
       "earnMore": [],
       "caveats": [],
       "community": [],
-      "category": "注册额度"
+      "category": "注册额度",
+      "sourceType": "upstream-github"
     },
     {
       "id": "gorouter",
@@ -1623,7 +2276,8 @@
         "站点前面挂着 Cloudflare，机房 IP 容易被拦，本页的自动探测偶尔会标「被 WAF 拦下」，不代表站点对你不可用"
       ],
       "community": [],
-      "category": "注册额度"
+      "category": "注册额度",
+      "sourceType": "upstream-github"
     },
     {
       "id": "matrix",
@@ -1700,7 +2354,8 @@
         "文档: https://matrix.mzsjai.com/docs/matrix/intro/",
         "反馈: https://matrix.mzsjai.com/docs/contact"
       ],
-      "category": "免费资源"
+      "category": "免费资源",
+      "sourceType": "upstream-github"
     },
     {
       "id": "tabitoken",
@@ -1760,7 +2415,8 @@
         "站点前面挂着 Cloudflare，机房 IP 容易被拦，本页的自动探测偶尔会标「被 WAF 拦下」，不代表站点对你不可用"
       ],
       "community": [],
-      "category": "注册额度"
+      "category": "注册额度",
+      "sourceType": "upstream-github"
     },
     {
       "id": "rawchat",
@@ -1831,7 +2487,8 @@
         "站内挂着付费站推广位，注意区分免费公益入口与付费站入口"
       ],
       "community": [],
-      "category": "每日福利"
+      "category": "每日福利",
+      "sourceType": "upstream-github"
     },
     {
       "id": "wanjiadenghuo",
@@ -1920,7 +2577,8 @@
         "QQ 群：1064350952（绑定 QQ 领取新人福利。充值 ¥10 后可签到）",
         "Telegram：https://t.me/wanjiaai"
       ],
-      "category": "每日福利"
+      "category": "每日福利",
+      "sourceType": "upstream-github"
     },
     {
       "id": "justdowork",
@@ -1980,7 +2638,8 @@
         "中转站上游随时可能调整，请以站内实际价格与可用模型为准"
       ],
       "community": [],
-      "category": "每日福利"
+      "category": "每日福利",
+      "sourceType": "upstream-github"
     },
     {
       "id": "flushapi",
@@ -2065,7 +2724,8 @@
         ]
       ],
       "community": [],
-      "category": "注册额度"
+      "category": "注册额度",
+      "sourceType": "upstream-github"
     },
     {
       "id": "kktoken",
@@ -2127,7 +2787,8 @@
         "站点前面挂着 Cloudflare，机房 IP 容易被拦，本页的自动探测偶尔会标「被 WAF 拦下」，不代表站点对你不可用"
       ],
       "community": [],
-      "category": "每日福利"
+      "category": "每日福利",
+      "sourceType": "upstream-github"
     },
     {
       "id": "cheapcodex",
@@ -2190,7 +2851,8 @@
         "另一个域名 api.cheapcodex.ccwu.cc 提供同一套应用（.online 的 robots.txt 里声明的 sitemap 就指向它），但邀请码在那边是否同样结算无法从公开接口确认，建议就走本页链接"
       ],
       "community": [],
-      "category": "每日福利"
+      "category": "每日福利",
+      "sourceType": "upstream-github"
     },
     {
       "id": "nofx",
@@ -2268,7 +2930,8 @@
         "站点公开面读不到任何机器可读的状态：robots.txt 禁掉了 /api/ 与控制台各页，本页只探 sitemap.xml 判断站点还活着，所以「实时数据」一栏只有延迟"
       ],
       "community": [],
-      "category": "每日福利"
+      "category": "每日福利",
+      "sourceType": "upstream-github"
     },
     {
       "id": "claudeagent",
@@ -2322,7 +2985,8 @@
       "earnMore": [],
       "caveats": [],
       "community": [],
-      "category": "免费资源"
+      "category": "免费资源",
+      "sourceType": "upstream-github"
     }
   ]
 }

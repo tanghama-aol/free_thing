@@ -3,8 +3,8 @@ const root = document.documentElement;
 const icons = ["✳", "◌", "⌘", "⟁", "◈", "✺", "◒", "⌁", "◉", "⊹", "⟡"];
 const accentClasses = ["tone-lime", "tone-lavender", "tone-peach", "tone-blue", "tone-yellow"];
 const pageSize = 9;
-const state = { items: [], invites: {}, reviews: [], filter: "全部", query: "", sort: "recommended", count: pageSize, selected: null, staticMode: false };
-const categoryColor = { 视频教程: "tone-lime", 每日福利: "tone-lavender", 注册额度: "tone-peach", 免费资源: "tone-blue" };
+const state = { meta: {}, items: [], invites: {}, reviews: [], filter: "全部", query: "", sort: "recommended", count: pageSize, selected: null, staticMode: false };
+const categoryColor = { 视频教程: "tone-lime", "GitHub 精选": "tone-yellow", "X 热门": "tone-blue", 每日福利: "tone-lavender", 注册额度: "tone-peach", 免费资源: "tone-blue" };
 let toastTimeout;
 
 function escapeHtml(value = "") {
@@ -13,6 +13,11 @@ function escapeHtml(value = "") {
 
 function summary(item) {
   return String(item.subtitle || item.credits?.dailyNote || item.highlights?.[0] || "查看资源页面，了解免费内容和使用条件。").trim();
+}
+
+function formatStarCount(stars) {
+  const count = Number(stars || 0);
+  return count >= 1000 ? (count / 1000).toFixed(1).replace(/\.0$/, "") + "k" : String(count);
 }
 
 function reviewsFor(id) {
@@ -61,6 +66,10 @@ function renderCards() {
   const all = visibleItems();
   const shown = all.slice(0, state.count);
   $("#item-count").textContent = String(state.items.length).padStart(2, "0");
+  const eyebrowIndex = $("#eyebrow-index");
+  if (eyebrowIndex) eyebrowIndex.textContent = "NO. 001—" + String(state.items.length).padStart(3, "0");
+  const dataUpdated = $("#data-updated");
+  if (dataUpdated && state.meta?.lastImported) dataUpdated.textContent = "更新于 " + state.meta.lastImported + " · 数据以官网当前规则为准";
   $("#result-count").textContent = all.length + " 件在这里" + (state.filter !== "全部" ? " · " + state.filter : " · 现在从第 1 件开始找") + (state.staticMode ? " · 静态只读模式" : "");
   $("#empty-state").hidden = all.length > 0;
   $("#resource-grid").innerHTML = shown.map((item, index) => {
@@ -69,8 +78,13 @@ function renderCards() {
     const link = invite.url || item.signupUrl || item.homeUrl;
     const subtitle = summary(item);
     const tags = (item.tags || []).slice(0, 2).map((tag) => '<span>' + escapeHtml(tag) + "</span>").join("");
-    const amount = item.credits?.signup == null ? "值得看看" : Number(item.credits.signup).toLocaleString("zh-CN") + "";
-    const unit = item.credits?.unit === "site-usd" ? "站内额度" : item.credits?.unit === "usd" ? "USD" : item.credits?.unit === "cny" ? "元" : item.credits?.unit === "point" ? "积分" : item.credits?.unit === "free" ? "免费层" : item.credits?.unit || "初始额度";
+    const hasStars = item.credits?.signup == null && item.githubStats?.stars != null;
+    const amount = hasStars
+      ? formatStarCount(item.githubStats.stars)
+      : item.credits?.signup == null ? "值得看看" : Number(item.credits.signup).toLocaleString("zh-CN") + "";
+    const unit = hasStars
+      ? "GitHub Stars"
+      : item.credits?.unit === "site-usd" ? "站内额度" : item.credits?.unit === "usd" ? "USD" : item.credits?.unit === "cny" ? "元" : item.credits?.unit === "point" ? "积分" : item.credits?.unit === "free" ? "免费层" : item.credits?.unit || "初始额度";
     const categoryClass = categoryColor[item.category] || accentClasses[index % accentClasses.length];
     return '<article class="resource-card ' + categoryClass + '" style="--card-delay:' + Math.min(index * 40, 360) + 'ms"><button class="card-main" type="button" data-open="' + escapeHtml(item.id) + '" aria-label="查看 ' + escapeHtml(item.name) + ' 详情">' +
       '<span class="card-top"><span class="card-category"><i></i>' + escapeHtml(item.category || "免费资源") + '</span>' + (item.recommended ? '<span class="recommended">本周精选 <span>✳</span></span>' : '<span class="card-number">N° ' + String(index + 1).padStart(3, "0") + "</span>") + '</span>' +
@@ -100,6 +114,10 @@ function formatDetails(item) {
   if (credit.signup != null) facts.push('<div><span>注册可得</span><strong>' + escapeHtml(credit.signup) + " " + escapeHtml(credit.unit === "site-usd" ? "站内额度" : credit.unit === "usd" ? "美元" : credit.unit || "额度") + "</strong></div>");
   if (credit.dailyCheckin != null) facts.push('<div><span>每日签到</span><strong>' + escapeHtml(credit.dailyCheckin) + " " + escapeHtml(credit.unit || "额度") + "</strong></div>");
   if (credit.dailyNote) facts.push('<div><span>每日福利</span><strong>' + escapeHtml(credit.dailyNote) + "</strong></div>");
+  if (item.githubStats?.stars != null) {
+    facts.push('<div><span>GitHub Stars</span><strong>★ ' + escapeHtml(Number(item.githubStats.stars).toLocaleString("zh-CN")) + "</strong></div>");
+    if (item.githubStats.pushedAt) facts.push('<div><span>最近更新</span><strong>' + escapeHtml(item.githubStats.pushedAt) + "</strong></div>");
+  }
   const highlights = (item.highlights || []).slice(0, 5).map((text) => "<li>" + escapeHtml(text) + "</li>").join("");
   const guide = (item.guide || []).map((text) => "<li>" + escapeHtml(text) + "</li>").join("");
   const requirements = (item.register?.requirements || []).slice(0, 5).map((text) => "<li>" + escapeHtml(text) + "</li>").join("");
@@ -166,7 +184,7 @@ async function load() {
         staticData("invites.json"),
         staticData("reviews.json")
       ]);
-      data = { items: sites.sites, invites };
+      data = { meta: sites.meta, items: sites.sites, invites };
       state.reviews = reviews;
       state.staticMode = true;
     } else {
@@ -174,6 +192,7 @@ async function load() {
       data = await dataResponse.json();
       state.reviews = await reviewResponse.json();
     }
+    state.meta = data.meta || {};
     state.items = data.items || [];
     state.invites = data.invites || {};
     $("#feature-image").src = "https://i.ytimg.com/vi/Jiqw82JgJ0c/hqdefault.jpg";
